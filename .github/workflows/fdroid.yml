@@ -16,7 +16,8 @@ jobs:
           sudo apt-get install -y fdroidserver
       - name: Generar repo
         run: |
-          mkdir -p repo
+          mkdir -p repo 
+          cp *.apk repo/ || true
           fdroid update --create-key || true
           fdroid update
       - name: Guardar cambios
