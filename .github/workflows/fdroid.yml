@@ -1,0 +1,28 @@
+name: F-Droid Repo
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar fdroidserver
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fdroidserver
+      - name: Generar repo
+        run: |
+          mkdir -p repo
+          fdroid update --create-key || true
+          fdroid update
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add repo/
+          git commit -m "Actualizar repo F-Droid" || true
+          git push
