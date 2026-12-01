@@ -1,0 +1,9 @@
+Categories:
+    - Internet
+License: GPL-3.0-only
+AuthorName: Enrique
+Summary: Mi app
+Description: |-
+  Mi primera app en mi repo F-Droid.
+RepoType: git
+Repo: https://github.com/enriquevergara458-a11y/mi-fdroid-repo
